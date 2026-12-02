@@ -25,8 +25,8 @@ F			IsTimeAccurate
 #STARTTIME
 2015			iYear
 03			iMonth
-16			iDay
-02			iHour
+17			iDay
+00			iHour
 00			iMinute
 0			iSecond
 0.0			FracSecond
@@ -443,20 +443,26 @@ D_hiss_UCLA.dat         HissWavesD
 D_LBchorus_merge3.dat   ChorusWavesD
 F                       UseKpIndex
 
-DIAGONALIZEDDIFFUSION
+#DIAGONALIZEDDIFFUSION
 T
+3.0
+
+#PRECIPITATION
+T
+F
 
 #PLASMAPAUSE
 relative
+5e6			PlasmaPauseRelativeLimit [m^-3]
 
 #LIMITER
-T
-1.2
+mc3			TypeLimiter
+2.0			BetaLimiter
 
 #TYPEBOUNDARY
 ellipse          TypeBoundary
 
-#FLC
+FLC
 T
 
 #TIMESIMULATION
@@ -483,6 +489,9 @@ max idl			StringPlot
 #IM
 north                   TypeImCouple
 0.0                     FractionImJr
+
+#MULTIPLEREFLECTIONS
+T
 
 #END_COMP IE -----------------------------------------------------------------
 
