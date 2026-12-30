@@ -119,41 +119,53 @@ module ModVarIndexes
        0.0, & ! HpRhoUy_
        0.0, & ! HpRhoUz_
        1.0, & ! HpP_
+       1.0, & ! HeRho_
+       0.0, & ! HeRhoUx_
+       0.0, & ! HeRhoUy_
+       0.0, & ! HeRhoUz_
+       1.0, & ! HeP_
        1.0, & ! Energy_
        1.0, & ! HpPsEnergy_
        1.0, & ! OpEnergy_
-       1.0  ]!  HpEnergy_
+       1.0, & ! HpEnergy_
+       1.0]   ! HeEnergy_
 
   ! The names of the variables used in i/o
   character(len=7) :: NameVar_V(nVar+nFluid) = [ &
-       'HpSwRho  ', & ! Rho_
-       'HpSwMx   ', & ! RhoUx_
-       'HpSwMy   ', & ! RhoUy_
-       'HpSwMz   ', & ! RhoUz_
-       'Bx   ', & ! Bx_
-       'By   ', & ! By_
-       'Bz   ', & ! Bz_
-       'Pe   ', & ! Pe_
-       'HpSwP    ', & ! p_
-       'HpPsRho', & ! HpPsRho_
-       'HpPsMx ', & ! HpPsRhoUx_
-       'HpPsMy ', & ! HpPsRhoUy_
-       'HpPsMz ', & ! HpPsRhoUz_
-       'HpPsP  ', & ! HpPsP_
-       'OpRho', & ! OpRho_
-       'OpMx ', & ! OpRhoUx_
-       'OpMy ', & ! OpRhoUy_
-       'OpMz ', & ! OpRhoUz_
-       'OpP  ', & ! OpP_
-       'HpRho', & ! HpRho_
-       'HpMx ', & ! HpRhoUx_
-       'HpMy ', & ! HpRhoUy_
-       'HpMz ', & ! HpRhoUz_
-       'HpP  ', & ! HpP_
-       'HpSwE    ', & ! Energy_
-       'HpPsE  ', & ! HpPsEnergy_
-       'OpE  ', & ! OpEnergy_
-       'HpE  ' ] ! HpEnergy_
+       'HpSwRho', & ! Rho_
+       'HpSwMx ', & ! RhoUx_
+       'HpSwMy ', & ! RhoUy_
+       'HpSwMz ', & ! RhoUz_
+       'Bx     ', & ! Bx_
+       'By     ', & ! By_
+       'Bz     ', & ! Bz_
+       'Pe     ', & ! Pe_
+       'HpSwP  ', & ! p_
+       'HePsRho', & ! HpPsRho_  --HERE WE DISTINGUISH THAT IT IS He NOT H.
+       'HePsMx ', & ! HpPsRhoUx_
+       'HePsMy ', & ! HpPsRhoUy_
+       'HePsMz ', & ! HpPsRhoUz_
+       'HePsP  ', & ! HpPsP_
+       'OpRho  ', & ! OpRho_
+       'OpMx   ', & ! OpRhoUx_
+       'OpMy   ', & ! OpRhoUy_
+       'OpMz   ', & ! OpRhoUz_
+       'OpP    ', & ! OpP_
+       'HpRho  ', & ! HpRho_
+       'HpMx   ', & ! HpRhoUx_
+       'HpMy   ', & ! HpRhoUy_
+       'HpMz   ', & ! HpRhoUz_
+       'HpP    ', & ! HpP_
+       'HeRho  ', & ! HeRho_
+       'HeMx   ', & ! HeRhoUx_
+       'HeMy   ', & ! HeRhoUy_
+       'HeMz   ', & ! HeRhoUz_
+       'HeP    ', & ! HeP_
+       'HpSwE  ', & ! Energy_
+       'HePsE  ', & ! HpPsEnergy_
+       'OpE    ', & ! OpEnergy_
+       'HpE    ', & ! HpEnergy_
+       'HeE    ']   ! HeEnergy_
 
   ! There are no extra scalars
   integer, parameter :: ScalarFirst_ = 2, ScalarLast_ = 1
