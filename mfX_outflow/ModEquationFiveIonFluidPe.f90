@@ -12,7 +12,7 @@ module ModVarIndexes
   save
 
   character (len=*), parameter :: &
-       NameEquationFile = "ModEquationFourIonFluidPe.f90"
+       NameEquationFile = "ModEquationFiveIonFluidPe.f90"
 
   ! This equation file declares FIVE ion fluids: 
        ! solar wind H+, 
@@ -27,9 +27,9 @@ module ModVarIndexes
   ! #MAGNETOSPHERE command.
   character (len=*), parameter :: &
        NameEquation = &
-       'MHD with SW H+, Iono H+, O+, and He+, Plasmasphere and electron pressure'
+       'MHD with SW H+, Iono H+, O+, and He+, Plasmasphere He+ and electron pressure'
 
-  integer, parameter :: nVar = 24
+  integer, parameter :: nVar = 29
 
   integer, parameter :: nFluid    = 5
   integer, parameter :: nIonFluid = 5
@@ -37,7 +37,7 @@ module ModVarIndexes
   real               :: MassFluid_I(1:5) = [ 1.0, 4.0, 16.0, 1.0, 4.0]
 
   character (len=5), parameter :: NameFluid_I(nFluid)= &
-       [ 'HpSw ', 'HePs ', 'Op   ', 'Hp   ', 'He   ']
+       [ 'HpSw ', 'HpPs ', 'Op   ', 'Hp   ', 'He   ']
 
   ! Named indexes for State_VGB and other variables
   ! These indexes should go subsequently, from 1 to nVar+nFluid.
@@ -68,6 +68,11 @@ module ModVarIndexes
        HpRhoUy_ = 22, &
        HpRhoUz_ = 23, &
        HpP_     = 24, &
+       HeRho_   = 25, &
+       HeRhoUx_ = 26, &
+       HeRhoUy_ = 27, &
+       HeRhoUz_ = 28, &
+       HeP_     = 29, &
        Energy_  = nVar+1, &
        HpPsEnergy_= nVar+2, &
        OpEnergy_= nVar+3, &
@@ -78,11 +83,11 @@ module ModVarIndexes
 
   ! These arrays are useful for multifluid
   integer, parameter :: &
-       iRho_I(nFluid)   = [Rho_,   HpPsRho_,   OpRho_,   HpRho_], &
-       iRhoUx_I(nFluid) = [RhoUx_, HpPsRhoUx_, OpRhoUx_, HpRhoUx_], &
-       iRhoUy_I(nFluid) = [RhoUy_, HpPsRhoUy_, OpRhoUy_, HpRhoUy_], &
-       iRhoUz_I(nFluid) = [RhoUz_, HpPsRhoUz_, OpRhoUz_, HpRhoUz_], &
-       iP_I(nFluid)     = [p_,     HpPsP_,     OpP_,     HpP_]
+       iRho_I(nFluid)   = [Rho_,   HpPsRho_,   OpRho_,   HpRho_,   HeRho_], &
+       iRhoUx_I(nFluid) = [RhoUx_, HpPsRhoUx_, OpRhoUx_, HpRhoUx_, HeRhoUx_], &
+       iRhoUy_I(nFluid) = [RhoUy_, HpPsRhoUy_, OpRhoUy_, HpRhoUy_, HeRhoUy_], &
+       iRhoUz_I(nFluid) = [RhoUz_, HpPsRhoUz_, OpRhoUz_, HpRhoUz_, HeRhoUz_], &
+       iP_I(nFluid)     = [p_,     HpPsP_,     OpP_,     HpP_,     HeP_]
 
   integer, parameter :: iPparIon_I(nIonFluid) = [1,2,3,4]
 
