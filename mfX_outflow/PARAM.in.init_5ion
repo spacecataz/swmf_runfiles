@@ -1,22 +1,25 @@
+Name Root Last Stride nThread
+#COMPONENTMAP        For few cores like nightly test
+GM  0                    -27 -1 -1 CompMap runs on all PE-s
+IE -2 -1  1              CompMap runs on last 2 PEs
+
 #ECHO
 T
 
 #DESCRIPTION
-Ideal run for southward IMF, 450km/s solar wind, no PS coupling.
+5 fluid event study for tracking plasmasphere recirculation.
 
 #TIMEACCURATE
 F                        DoTimeAccurate
 
 #STARTTIME
-1998		year
-05		month
-04		day
-00		hour
-00		minute
-00		second
+2021                     year
+08                       month
+26                       day
+22                       hour
+00                       minute
+00                       second
 0.0                      FracSecond
-
-#IDEALAXES
 
 #COUPLE2
 GM                       NameComp1
@@ -30,6 +33,9 @@ T
 -1
 
 #BEGIN_COMP GM ---------------------------------------------------------------
+
+#GRIDBLOCKALL
+5000                     MaxBlock
 
 #GRID
 1                        nRootBlock_D(x_)
@@ -114,12 +120,9 @@ T                        UseNonConservative
 
 #CONSERVATIVECRITERIA
 1                        nConservCrit
-parabola		TypeConservCrit_I
+parabola                 TypeConservCrit_I
  5.0                     xParabolaConserv
 15.0                     yParabolaConserv
-
-#TVDRESCHANGE
-T
 
 #TIMESTEPPING
 1                        nStage
@@ -147,82 +150,105 @@ F                        DoSavePlotsAmr to save plots before each AMR
 100                      DnRefine
 F                        DoAutomaticRefinement
 
-------------------------------------------------
-MULTIFLUID OPTIONS DEACTIVATED.
-
-MULTIION
-0.001                   LowDensityRatio
-1e-10                   LowPressureRatio
-F                       DoRestrictMultiIon
-
 Fast, phsyics-based cutoff u_counter
-COLLISION
--1.0                    CollisionCoefDim
-6.0e2                   TauCutOffDim [s]
--1                      uCutOffDim [km/s] read if TauCutOffDim positive
-4                       nPowerCutOff read if TauCutOffDim positive
+#COLLISION
+-1.0                     CollisionCoefDim
+6.0e2                    TauCutOffDim [s]
+-1                       uCutOffDim [km/s] read if TauCutOffDim positive
+4                        nPowerCutOff read if TauCutOffDim positive
 
-PLASMA
-1.0             FluidMass [amu]
-1.0             IonCharge [e]
-1.0             FluidMass [amu]
-1.0             IonCharge [e]
-0.2             ElectronTemperatureRatio
----------------------------------------------------
-
-#MAGNETOSPHERE
+#MAGNETOSPHERE           ! SETTING LOW-LAT REGIONS
 T                        body1
 2.5                      Rbody
 3.0                      Rcurrents
-28.00                    Magneto_rho_dim (/ccm) density for fixed BC for rho_BLK
-25000.0                  Magneto_T_dim (K) temperature for fixed BC for P_BLK
+0.01                     BodyNDim (/ccm) for HpSw
+25000.0                  BodyNDim (K) for HpSw
+50.0                     BodyNDim (/ccm) for HePs
+10000.0                  BodyNDim (K) for HePs
+0.01                     BodyNDim (/ccm) for Op
+25000.0                  BodyNDim (K) for Op
+100.0                    BodyNDim (/ccm) for Hp
+25000.0                  BodyNDim (K) for Hp
+0.01                     BodyNDim (/ccm) for He
+25000.0                  BodyNDim (K) for He
 
-[second fluid not used.]
-10.0                    Magneto_rho_dim (/ccm) density for fixed BC for rho_BLK
-25000.0                 Magneto_T_dim (K) temperature for fixed BC for P_BLK
-
-#POLARBOUNDARY
-0.01                     PolarNDim [amu/cc] for fluid 1
-25000.0                  PolarTDim [K] for fluid 1
-0.0                      PolarUDim [km/s] for fluid 1
+#POLARBOUNDARY           ! SETTING HIGH-LAT REGIONS
+0.01                     PolarNDim [amu/cc] for HpSw (Solar Protons)
+25000.0                  PolarTDim [K] for HpSw
+0.0                      PolarUDim [km/s] for HpSw
+0.01                     PolarNDim [amu/cc] for HePs (Psphere Helium)
+25000.0                  PolarTDim [K] for HePs
+0.0                      PolarUDim [km/s] for HePs
+16.0                     PolarNDim [amu/cc] for Op (Polar Oxygen)
+25000.0                  PolarTDim [K] for Op
+0.0                      PolarUDim [km/s] for Op
+26.0                     PolarNDim [amu/cc] for Hp (Polar/Psphere Protons)
+25000.0                  PolarTDim [K] for Hp
+0.0                      PolarUDim [km/s] for Hp
+4.0                      PolarNDim [amu/cc] for He (Polar Helium)
+25000.0                  PolarTDim [K] for He
+0.0                      PolarUDim [km/s] for He
 15.                      PolarLatitude [deg]
 
-Second fluid not used. For MF, change 1st fluid polar density to 28.0.
-0.01            PolarNDim [amu/cc] for fluid 2
-25000.0         PolarTDim [K]      for fluid 2
-0.0             PolarUDim [km/s]   for fluid 2
+#SOLARWINDFILE
+T                        UseSolarWindFile
+imf_aug2021.dat          NameSolarWindFile
 
-#UPSTREAM_INPUT_FILE
-T                        UseUpstreamInputFile
-imf_mf_bzturn_by.dat     UpstreamFileName
-0.0                      Satellite_Y_Pos
-0.0                      Satellite_Z_Pos
+#SAVELOGNAME
+F                        UseLogNameStep
+T                        UseLogNameDateTime
+
+#SAVEPLOTNAME
+F                        UsePlotNameStep
+F                        UsePlotNameTime
+T                        UsePlotNameDateTime
+
+#PLOTFILENAME
+date                     NameMaxTimeUnit
+
+#SAVELOGFILE
+T                        DoSaveLogfile
+VAR step date            StringLog
+-1                       DnSaveLogfile
+5.0                      DtSaveLogfile
+dt rho mx my mz p bx by bz pmin pmax dst_sm dstflx    NameLogVars
+3.0                      StringLogRadii
+
+#MAGNETOMETER
+mags.dat                 NameMagInputFile
+single                   TypeFileOut
+-1                       DnOutput
+1 min                    DtOutput
+
+#GEOMAGINDICES
+180                      nSizeKpWindow [min]
+1 min                    DtOutput [sec]
+
+#MAGNETOMETERGRID
+1                        nMagGridFile
+global real8             StrGridFileOut
+GEO                      TypeCoordGrid
+89                       nGridLon
+161                      nGridLat
+0.                       GridLonMin
+360.                     GridLonMax
+-80.                     GridLatMin
+80.                      GridLatMax
+-1                       DnSaveMagGrid
+1 min                    DtSaveMagGrid
+
+#SUPERMAGINDICES
+T
+
+#INCLUDE
+orbits_aug2021/sats.include
+
+#TRACEIE
+T
 
 #END_COMP GM -----------------------------------------------------------------
 
 #BEGIN_COMP IE ---------------------------------------------------------------
-
-#IONOSPHERE
-5                        TypeConductanceModel
-F                        UseFullCurrent
-F                        UseFakeRegion2
-150.0                    F107Flux
-1.0                      StarLightPedConductance
-0.25                     PolarCapPedConductance
-
-#AURORALOVAL
-T                        UseOval (rest of parameters read if true)
-T                        UseOvalShift
-F                        UseSubOvalConductance
-T                        UseAdvancedOval
-F                        DoFitCircle (read if UseAdvancedOval is true)
-
-#SPS
-T
-
-#DEBUG
-0
-0
 
 #END_COMP IE -----------------------------------------------------------------
 
@@ -230,26 +256,22 @@ T
 1000                     MaxIter
 -1.                      TimeMax
 
-#RUN	######################################################################
+#RUN    ######################################################################
 
 #BEGIN_COMP GM ---------------------------------------------------------------
 
-#AMR
--1                       DnRefine
+#DOAMR
+F                        DoAmr
 
 #SCHEME
 2                        nORDER
-Rusanov                  TypeFlux
+Sokolov                  TypeFlux
 mc3                      TypeLimiter
-1.2
+1.2                      LimiterBeta
 
 #TIMESTEPPING
 2                        nStage
 0.60                     CflExlp
-
-#BORIS
-T
-0.02
 
 #END_COMP GM -----------------------------------------------------------------
 
@@ -257,13 +279,25 @@ T
 5000                     MaxIter
 -1.                      TimeMax
 
+#RUN ##########################################################################
+
 #TIMEACCURATE
 T                        DoTimeAccurate
 
+#PROGRESS
+100                      DnProgressShort
+1000                     DnProgressLong
+
 #SAVERESTART
-T                        DoSaveRestart
+F                        DoSaveRestart
 -1                       DnSaveRestart
-1800.0                   DtSaveRestart
+120 min                  DtSaveRestart
+
+#RESTARTOUTDIR
+SWMF_RESTART.YYYYMMDD_HHMMSS    NameRestartOutDir
+
+#CHECKSTOP
+F                        DoCheckStop
 
 #COUPLE2
 GM                       NameComp1
@@ -271,31 +305,26 @@ IE                       NameComp2
 -1                       DnCouple
 5.0                      DtCouple
 
+#COUPLETIME
+GM                       NameComp
+F                        DoCoupleOnTime
+
 #BEGIN_COMP GM ---------------------------------------------------------------
 
-
-#SAVELOGFILE
-T                        DoSaveLogfile
-VAR step date		StringLogfile
--1                       DnSaveLogfile
-5.0                      DtSaveLogfile
-dt rho mx my mz p bx by bz pmin pmax dst cpcpn
-3.0 3.5 5.0		StringRFlux
-
 #SAVEPLOT
-10                       nPlotFiles
+7                        nPlotFiles
 y=0 MHD idl              StringPlot
 -1                       DnSavePlot
 60.                      DtSavePlot
--1
+-1                       DxSavePlot
 z=0 MHD idl              StringPlot
 -1                       DnSavePlot
 60.                      DtSavePlot
--1
-3d MHD idl		StringPlot
+-1                       DxSavePlot
+3d MHD idl               StringPlot
 -1                       DnSavePlot
 900.                     DtSavePlot
--1
+-1                       DxSavePlot
 y=0 ray idl              StringPlot
 -1                       DnSavePlot
 60.                      DtSavePlot
@@ -308,44 +337,8 @@ shl MHD idl              StringPlot
 -1                       DnSavePlot
 300.                     DtSavePlot
 SMG                      TypeCoordPlot
-6.0                      rMin
-6.0                      rMax
-0.                       LonMin
-360.                     LonMax
-2.                       dLon ! only read if LonMin /= LonMax
--90.                     LatMin
-90.                      LatMax
-2.                       dLat ! only read if LatMin /= LatMax
-shl MHD idl              StringPlot
--1                       DnSavePlot
-300.                     DtSavePlot
-SMG                      TypeCoordPlot
-6.6                      rMin
-6.6                      rMax
-0.                       LonMin
-360.                     LonMax
-2.                       dLon ! only read if LonMin /= LonMax
--90.                     LatMin
-90.                      LatMax
-2.                       dLat ! only read if LatMin /= LatMax
-shl MHD idl              StringPlot
--1                       DnSavePlot
-300.                     DtSavePlot
-SMG                      TypeCoordPlot
-7.0                      rMin
-7.0                      rMax
-0.                       LonMin
-360.                     LonMax
-2.                       dLon ! only read if LonMin /= LonMax
--90.                     LatMin
-90.                      LatMax
-2.                       dLat ! only read if LatMin /= LatMax
-shl MHD idl              StringPlot
--1                       DnSavePlot
-300.                     DtSavePlot
-SMG                      TypeCoordPlot
-8.0                      rMin
-8.0                      rMax
+3.0                      rMin
+3.0                      rMax
 0.                       LonMin
 360.                     LonMax
 2.                       dLon ! only read if LonMin /= LonMax
@@ -365,19 +358,35 @@ SMG                      TypeCoordPlot
 90.                      LatMax
 2.                       dLat ! only read if LatMin /= LatMax
 
+! Pressures below pMinDim are replaced with pMinDim.
+#MINIMUMPRESSURE
+1e-5                     pMinDim [nPa]
+
 #SCHEME
 2                        nORDER
-Rusanov                  TypeFlux
+Sokolov                  TypeFlux
 mc3                      TypeLimiter
 1.2                      BetaLimiter
 
 #BORIS
-T
-0.02
+T                        UseBorisCorrection
+0.01                     BorisClightFactor
+
+#REGION
+borisregion              NameRegion
+sphere tapered           StringShape
+-4.0                     xPosition
+0.0                      yPosition
+0.0                      zPosition
+14.0                     Radius
+2.0                      Taper
+
+#BORISREGION
+borisregion              NameBorisRegion
 
 #TIMESTEPPING
-2                        nSTAGE
-0.85                     cfl
+1                        nSTAGE
+0.8                      cfl
 
 #END_COMP GM -----------------------------------------------------------------
 
@@ -385,21 +394,19 @@ T
 
 #SAVEPLOT
 1                        nPlotFile
-aur idl                  StringPlot
+max idl                  StringPlot
 -1                       DnSavePlot
-300.0                    DtSavePlot
-
-#SPS
-T
-
-#DEBUG
-0
-0
+60.0                     DtSavePlot
 
 #END_COMP IE -----------------------------------------------------------------
 
-#STOP
--1                       MaxIter
-57600.0                  TimeMax
+#ENDTIME
+2021                     year
+08                       month
+28                       day
+12                       hour
+00                       minute
+00                       second
+0.0                      FracSecond
 
 #END
